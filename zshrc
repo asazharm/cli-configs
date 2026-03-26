@@ -26,34 +26,10 @@ if type brew &>/dev/null; then
     autoload -Uz compinit
     compinit
 fi
-export PATH="$PATH:/Applications/Zed.app/Contents/MacOS"
 
-# Added by Windsurf
-export PATH="/Users/asazh/.codeium/windsurf/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/asazh/.antigravity/antigravity/bin:$PATH"
-
-# Added by Windsurf
-export PATH="/Users/asazh/.codeium/windsurf/bin:$PATH"
-
-# pnpm
-export PNPM_HOME="/Users/asazh/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
 
 # Zoxide (smart cd)
 eval "$(zoxide init zsh)"
 
 # fzf (fuzzy finder)
 source <(fzf --zsh)
-
-# bun completions
-[ -s "/Users/asazh/.bun/_bun" ] && source "/Users/asazh/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
